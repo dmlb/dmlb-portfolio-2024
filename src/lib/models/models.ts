@@ -85,7 +85,6 @@ export interface IPhotography {
 
 interface IPhotographyLinks {
     store: string;
-    book: string;
     instagram: string;
 }
 

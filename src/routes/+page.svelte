@@ -27,7 +27,7 @@
 			<a class="button" href={photography.links.instagram}
 				><SocialSvg iconSize={16} socialName="instagram" />Photography</a
 			>
-			<a class="button button--secondary" href={photography.links.book}>Bird Photos Book</a>
+			<a class="button button--secondary" href={photography.links.store}>Photography Shop</a>
 		</div>
 	</article>
 
@@ -104,11 +104,5 @@
 		margin-block: var(--spacer-l);
 		animation: blur-fade-in 450ms ease-in-out both;
 		animation-delay: calc(var(--animation-order) * 200ms);
-	}
-
-	.float-img {
-		border-radius: var(--radi);
-		margin-inline-end: var(--spacer-m);
-		float: left;
 	}
 </style>
