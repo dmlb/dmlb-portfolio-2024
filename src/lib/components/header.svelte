@@ -1,8 +1,8 @@
 <script lang="ts">
 	/**
 	 * global site header, navigation
-	*/
-	import { page } from '$app/stores';
+	 */
+	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	import pageData from '../../data.json';
 	import DevLinks from './dev-links.svelte';
@@ -10,12 +10,12 @@
 	const { bio } = pageData;
 
 	/** flag for broswer support of dialog element */
-	let dialogSupported: boolean = false;
+	let dialogSupported: boolean = $state(false);
 	/**
 	 *  check for browser support of dialog element actions
-	*/
+	 */
 	onMount(() => {
-		dialogSupported = HTMLDialogElement.prototype.hasOwnProperty("showModal") || false
+		dialogSupported = HTMLDialogElement.prototype.hasOwnProperty('showModal') || false;
 	});
 
 	const paths = [
@@ -44,13 +44,11 @@
 	</div>
 
 	{#if dialogSupported}
-		<div class="site-settings">
-			<SiteSettings></SiteSettings>
-		</div>
+		<div class="site-settings"><SiteSettings /></div>
 	{/if}
 	<nav aria-label="main site">
 		{#each paths as { name, path }}
-			{@const active = $page.url.pathname === path ? 'page' : null}
+			{const active = $derived(page.url.pathname === path ? 'page' : null)}
 			<a aria-current={active} href={path}>{name}</a>
 		{/each}
 	</nav>
@@ -133,7 +131,7 @@
 		}
 	}
 
-	:global([data-mode="light"]) .headline picture {
-		filter: sepia(1) brightness(50%) contrast(200%);	
+	:global([data-mode='light']) .headline picture {
+		filter: sepia(1) brightness(50%) contrast(200%);
 	}
 </style>

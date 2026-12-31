@@ -14,16 +14,15 @@ daniellemlbastien.com strives to be AA [WCAG 2.2 compliant](https://www.w3.org/W
 - Respecting expressed preferences for a reduced animation experience.
 - Providing site settings to manipulate some of the site design aspects, for example, reading width.
 
-
 ## Technical specifications
 
 I rely on the following technologies to work with the particular combination of web browser and any assistive technologies or plugins installed on your computer:
 
-* [HTML](https://html.spec.whatwg.org/multipage/),
-* [ARIA](https://www.w3.org/WAI/standards-guidelines/aria/),
-* [CSS](https://www.w3.org/Style/CSS/),
-* [JavaScript](https://www.w3.org/standards/webdesign/script.html), and
-* [SVG](https://www.w3.org/TR/SVG2/).
+- [HTML](https://html.spec.whatwg.org/multipage/),
+- [ARIA](https://www.w3.org/WAI/standards-guidelines/aria/),
+- [CSS](https://www.w3.org/Style/CSS/),
+- [JavaScript](https://www.w3.org/standards/webdesign/script.html), and
+- [SVG](https://www.w3.org/TR/SVG2/).
 
 These technologies are relied upon for conformance with the accessibility standards used.
 

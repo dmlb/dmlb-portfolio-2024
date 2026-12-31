@@ -1,1 +1,1 @@
-export * from './project-filter'
+export * from './project-filter';

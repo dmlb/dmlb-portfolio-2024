@@ -2,8 +2,7 @@
 	/**
 	 * social media svg html icons
 	 */
-	export let socialName: string | null = null;
-	export let iconSize: number = 24;
+	let { socialName, iconSize = 24 } = $props();
 </script>
 
 {#if socialName}

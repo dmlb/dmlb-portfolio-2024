@@ -4,7 +4,7 @@
 	font-family: OpenDyslexic;
 	src:
 		local('OpenDyslexic-Regular'),
-		url("OpenDyslexic-Regular.otf") format("opentype");
+		url('OpenDyslexic-Regular.otf') format('opentype');
 	font-display: swap;
 }
 
@@ -101,25 +101,31 @@
 	--clr-primary-hue: 238;
 	--clr-primary-saturation: 25%;
 	--clr-primary-lightness: 69%;
-	--clr-primary: hsl(var(--clr-primary-hue),
-			var(--clr-primary-saturation),
-			var(--clr-primary-lightness));
+	--clr-primary: hsl(
+		var(--clr-primary-hue),
+		var(--clr-primary-saturation),
+		var(--clr-primary-lightness)
+	);
 
 	/* green */
 	--clr-secondary-hue: 68;
 	--clr-secondary-saturation: 50%;
 	--clr-secondary-lightness: 45%;
-	--clr-secondary: hsl(var(--clr-secondary-hue),
-			var(--clr-secondary-saturation),
-			var(--clr-secondary-lightness));
+	--clr-secondary: hsl(
+		var(--clr-secondary-hue),
+		var(--clr-secondary-saturation),
+		var(--clr-secondary-lightness)
+	);
 
 	/* orange */
 	--clr-accent-hue: 23;
 	--clr-accent-saturation: 80%;
 	--clr-accent-lightness: 56%;
-	--clr-accent: hsl(var(--clr-accent-hue),
-			var(--clr-accent-saturation),
-			var(--clr-accent-lightness));
+	--clr-accent: hsl(
+		var(--clr-accent-hue),
+		var(--clr-accent-saturation),
+		var(--clr-accent-lightness)
+	);
 
 	/* black */
 	--clr-black: #0e1610;
@@ -181,19 +187,9 @@
 	--container-m: 960px;
 	--container-l: 1200px;
 
-
 	/* font families */
-	--font-system: system-ui,
-		-apple-system,
-		BlinkMacSystemFont,
-		'Segoe UI',
-		Roboto,
-		Oxygen,
-		Ubuntu,
-		Cantarell,
-		'Open Sans',
-		'Helvetica Neue',
-		sans-serif;
+	--font-system: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
+		Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 	--font-dyslexic: OpenDyslexic, 'Comic Sans', sans-serif;
 
 	--font: var(--font-system);
@@ -225,8 +221,8 @@ a {
 a,
 button,
 label[for],
-input[type=radio],
-input[type=range] {
+input[type='radio'],
+input[type='range'] {
 	cursor: pointer;
 }
 
@@ -323,16 +319,21 @@ a:not(.button, .card__link, .skip-to-content-link) {
 		color 0.3s ease,
 		border 0.3s ease-in-out;
 	padding-bottom: var(--spacer-s);
-	border-bottom: 2px var(--link-border-style, solid) hsl(var(--clr-primary-hue),
+	border-bottom: 2px var(--link-border-style, solid)
+		hsl(
+			var(--clr-primary-hue),
 			calc(var(--clr-primary-saturation) + 20%),
-			var(--clr-primary-lightness));
+			var(--clr-primary-lightness)
+		);
 
 	--icon-fill: var(--link-clr, var(--clr-primary));
 
 	&:visited {
-		--link-clr: hsl(var(--clr-primary-hue),
-				calc(var(--clr-primary-saturation) + 30%),
-				calc(var(--clr-primary-lightness) - 5%));
+		--link-clr: hsl(
+			var(--clr-primary-hue),
+			calc(var(--clr-primary-saturation) + 30%),
+			calc(var(--clr-primary-lightness) - 5%)
+		);
 	}
 
 	&:hover,
@@ -381,9 +382,11 @@ a:not(.button, .card__link, .skip-to-content-link) {
 	&:focus-visible {
 		transform: scale(1.05), translate(6px, -6px);
 
-		--btn-bg: hsl(var(--clr-primary-hue),
-				calc(var(--clr-primary-saturation) + 30%),
-				var(--clr-primary-lightness));
+		--btn-bg: hsl(
+			var(--clr-primary-hue),
+			calc(var(--clr-primary-saturation) + 30%),
+			var(--clr-primary-lightness)
+		);
 
 		&::before {
 			transform: translate(-6px, 6px);
@@ -391,9 +394,11 @@ a:not(.button, .card__link, .skip-to-content-link) {
 	}
 
 	&:active {
-		--btn-bg: hsl(var(--clr-primary-hue),
-				calc(var(--clr-primary-saturation) + 30%),
-				calc(var(--clr-primary-lightness) - 5%));
+		--btn-bg: hsl(
+			var(--clr-primary-hue),
+			calc(var(--clr-primary-saturation) + 30%),
+			calc(var(--clr-primary-lightness) - 5%)
+		);
 
 		&::before {
 			opacity: 0.5;
@@ -401,7 +406,7 @@ a:not(.button, .card__link, .skip-to-content-link) {
 		}
 	}
 
-	&+.button {
+	& + .button {
 		margin-inline: var(--spacer-s);
 	}
 }
@@ -415,15 +420,19 @@ a:not(.button, .card__link, .skip-to-content-link) {
 
 	&:hover,
 	&:focus-visible {
-		--btn-bg: hsl(var(--clr-secondary-hue),
-				calc(var(--clr-secondary-saturation) + 30%),
-				var(--clr-secondary-lightness));
+		--btn-bg: hsl(
+			var(--clr-secondary-hue),
+			calc(var(--clr-secondary-saturation) + 30%),
+			var(--clr-secondary-lightness)
+		);
 	}
 
 	&:active {
-		--btn-bg: hsl(var(--clr-secondary-hue),
-				calc(var(--clr-secondary-saturation) + 30%),
-				calc(var(--clr-secondary-lightness) - 5%));
+		--btn-bg: hsl(
+			var(--clr-secondary-hue),
+			calc(var(--clr-secondary-saturation) + 30%),
+			calc(var(--clr-secondary-lightness) - 5%)
+		);
 	}
 }
 
@@ -432,15 +441,19 @@ a:not(.button, .card__link, .skip-to-content-link) {
 
 	&:hover,
 	&:focus-visible {
-		--btn-bg: hsl(var(--clr-accent-hue),
-				calc(var(--clr-accent-saturation) + 30%),
-				var(--clr-accent-lightness));
+		--btn-bg: hsl(
+			var(--clr-accent-hue),
+			calc(var(--clr-accent-saturation) + 30%),
+			var(--clr-accent-lightness)
+		);
 	}
 
 	&:active {
-		--btn-bg: hsl(var(--clr-accent-hue),
-				calc(var(--clr-accent-saturation) + 30%),
-				calc(var(--clr-accent-lightness) - 5%));
+		--btn-bg: hsl(
+			var(--clr-accent-hue),
+			calc(var(--clr-accent-saturation) + 30%),
+			calc(var(--clr-accent-lightness) - 5%)
+		);
 	}
 }
 
@@ -528,7 +541,7 @@ a:not(.button, .card__link, .skip-to-content-link) {
 	}
 }
 
-.card+.card {
+.card + .card {
 	margin-top: var(--spacer-l);
 }
 
@@ -542,17 +555,19 @@ a:not(.button, .card__link, .skip-to-content-link) {
 }
 
 .card.card--translucent {
-	background-color: hsla(var(--clr-primary-hue),
-			calc(var(--clr-primary-saturation) + 50%),
-			calc(var(--clr-primary-lightness) - 60%),
-			var(--card-translucent-bg-opacity, .25));
+	background-color: hsla(
+		var(--clr-primary-hue),
+		calc(var(--clr-primary-saturation) + 50%),
+		calc(var(--clr-primary-lightness) - 60%),
+		var(--card-translucent-bg-opacity, 0.25)
+	);
 }
 
 .card__actions.card__actions--center {
 	justify-content: center;
 }
 
-.card__actions+.card__actions {
+.card__actions + .card__actions {
 	margin-top: var(--spacer);
 }
 
@@ -595,10 +610,12 @@ dialog {
 }
 
 dialog[open]::backdrop {
-	background-color: hsla(var(--clr-secondary-hue),
-			calc(var(--clr-secondary-saturation) + 50%),
-			calc(var(--clr-secondary-lightness) - 60%),
-			0.55);
+	background-color: hsla(
+		var(--clr-secondary-hue),
+		calc(var(--clr-secondary-saturation) + 50%),
+		calc(var(--clr-secondary-lightness) - 60%),
+		0.55
+	);
 }
 
 /* tooltips */
@@ -632,18 +649,17 @@ dialog[open]::backdrop {
 	transition-duration: 300ms;
 }
 
-
 /* theme site settings */
 /* ======================================= */
-[data-font="dyslexic"] {
+[data-font='dyslexic'] {
 	--font: var(--font-dyslexic);
 }
 
-[data-font="system"] {
+[data-font='system'] {
 	--font: var(--font-system);
 }
 
-[data-mode="light"] {
+[data-mode='light'] {
 	--canvas-bg: var(--clr-white);
 	--canvas-txt: var(--clr-black);
 
@@ -653,5 +669,5 @@ dialog[open]::backdrop {
 	--clr-secondary-lightness: 19%;
 	--clr-accent-lightness: 39%;
 
-	--card-translucent-bg-opacity: .05;
+	--card-translucent-bg-opacity: 0.05;
 }

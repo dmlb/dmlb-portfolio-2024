@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import DevLinks from '$lib/components/dev-links.svelte';
-	import SkillIcon from '$lib/components/skill-icon.svelte';
-	import type { IPortolioData } from '$lib/models';
+	import { page } from '$app/state';
+	import DevLinks from '#lib/components/dev-links.svelte';
+	import SkillIcon from '#lib/components/skill-icon.svelte';
+	import type { IPortolioData } from '#lib/models/index.ts';
 
-	const { bio, skillIcons } = $page.data.portfolio as IPortolioData;
+	const { bio, skillIcons } = page.data.portfolio as IPortolioData;
 </script>
 
 <div class="wrapper">
@@ -76,7 +76,7 @@
 	.sidebar-inner {
 		padding: var(--spacer-m);
 		container-type: inline-size;
-  		container-name: sidebar;
+		container-name: sidebar;
 	}
 
 	.quick-list {
@@ -120,6 +120,4 @@
 			grid-area: info;
 		}
 	}
-
-	
 </style>

@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import Blockquote from '$lib/components/blockquote.svelte';
-	import type { IPortolioData } from '$lib/models';
+	import { page } from '$app/state';
+	import Blockquote from '#lib/components/blockquote.svelte';
+	import type { IPortolioData } from '#lib/models/index.ts';
 
-	const { endorsements, bio } = $page.data.portfolio as IPortolioData;
+	const { endorsements, bio } = page.data.portfolio as IPortolioData;
 	endorsements.reverse();
 </script>
 
@@ -13,6 +13,7 @@
 			<li style="--animation-order:{i}" itemscope itemtype="https://schema.org/EndorseAction">
 				<meta itemprop="endorsee" content={bio.name} />
 				<meta itemprop="agent" content={person} />
+
 				<Blockquote {quote} {person} {position} {company} />
 			</li>
 		{/each}

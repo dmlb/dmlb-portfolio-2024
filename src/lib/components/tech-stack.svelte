@@ -1,17 +1,16 @@
 <script lang="ts">
 	/**
 	 * tech stack icon list component
-	*/
+	 */
 	import SkillIcon from './skill-icon.svelte';
 
-	export let techStack: string[] = [];
-	export let iconSize: number = 32;
+	let { techStack = [], iconSize = 32}: { techStack: string[]; iconSize?: number } = $props();
 </script>
 
 {#if techStack}
 	<ul data-testid="scmp-tech-stack" class="tech-stack-list">
 		{#each techStack as icon}
-			<li><SkillIcon size={iconSize} {icon} /></li>
+			<li><SkillIcon size={iconSize} icon={icon} /></li>
 		{/each}
 	</ul>
 {/if}

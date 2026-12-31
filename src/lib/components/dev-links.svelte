@@ -1,14 +1,14 @@
 <script lang="ts">
 	/**
 	 * component for resume and social media links
-	*/
+	 */
 	import pageData from '../../data.json';
 	import SocialSvg from './social-svg.svelte';
 	const { profSocials, bio } = pageData;
 	const { hideResume, resumePdfUrl } = bio;
 
 	/** display options */
-	export let socialsOnly: boolean = false;
+	let { socialsOnly = false } : { socialsOnly?: boolean } = $props();
 </script>
 
 {#if profSocials || !hideResume}

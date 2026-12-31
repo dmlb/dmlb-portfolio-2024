@@ -1,15 +1,20 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 
-	import DevLinks from '$lib/components/dev-links.svelte';
-	import SocialSvg from '$lib/components/social-svg.svelte';
-	import type { IPortolioData } from '$lib/models';
+	import DevLinks from '#lib/components/dev-links.svelte';
+	import SocialSvg from '#lib/components/social-svg.svelte';
+	import type { IPortolioData } from '#lib/models/index.ts';
 
-	const { photography, bio } = $page.data.portfolio as IPortolioData;
+	const { photography, bio } = page.data.portfolio as IPortolioData;
 </script>
 
 <div class="card-wrapper">
-	<article data-testid="home-card-intro" style="--animation-order:1" aria-labelledby="dWork" class="card">
+	<article
+		data-testid="home-card-intro"
+		style="--animation-order:1"
+		aria-labelledby="dWork"
+		class="card"
+	>
 		<h3 id="dWork" class="card__header">Danielle's Work {bio.emojiliner}</h3>
 		<p class="card__content">{bio.charlimit}</p>
 		<div class="card__actions card__actions--center">
@@ -77,11 +82,11 @@
 		width: 100vw;
 		background-color: var(--clr-black);
 		background-size: cover;
-		background-image: url('$lib/images/bg/black-swallowtail.jpg'); /*fallback*/
+		background-image: url('#lib/images/bg/black-swallowtail.jpg'); /*fallback*/
 		background-image: image-set(
-			url('$lib/images/bg/black-swallowtail.avif') type('image/avif'),
-			url('$lib/images/bg/black-swallowtail.webp') type('image/webp'),
-			url('$lib/images/bg/black-swallowtail.jpg') type('image/jpeg')
+			url('#lib/images/bg/black-swallowtail.avif') type('image/avif'),
+			url('#lib/images/bg/black-swallowtail.webp') type('image/webp'),
+			url('#lib/images/bg/black-swallowtail.jpg') type('image/jpeg')
 		);
 		transform: scale(1.6);
 		animation: 300ms cubic-bezier(0.4, 0, 1, 1) 150ms forwards scale-down;

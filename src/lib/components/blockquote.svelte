@@ -2,10 +2,7 @@
 	/**
 	 * blockquote component
 	 */
-	export let quote: string;
-	export let person: string;
-	export let position: string;
-	export let company: string;
+	let { quote, person, position, company } : { quote: string; person: string; position: string; company: string } = $props();
 </script>
 
 <blockquote data-testid="scmp-blockquote">

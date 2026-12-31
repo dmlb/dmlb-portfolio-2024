@@ -3,19 +3,23 @@
 	 * card component for project information
 	 */
 	import TechStack from './tech-stack.svelte';
-	import type { IProject } from '$lib/models';
+	import type { IProject } from '#lib/models/index.ts';
 
-	export let project: IProject;
+	let { project } : {project: IProject} = $props();
 </script>
 
 {#if project}
-	<article aria-label={project.title} data-testid="scmp-project-card" class="card card--translucent card--bordered">
+	<article
+		aria-label={project.title}
+		data-testid="scmp-project-card"
+		class="card card--translucent card--bordered"
+	>
 		<a class="card__link card__link--overlay" href={project.link}>
 			<span class="sr-only">{project.title} {project.type}</span>
 		</a>
 		<div class={`project-type ${project.type}`}><span>{project.type}</span></div>
 		<h3 class="card__header">{project.title}</h3>
-		{#if project.description }
+		{#if project.description}
 			<p class="card__content">{project.description}</p>
 		{/if}
 		<TechStack techStack={project.techStack} />
@@ -36,7 +40,7 @@
 		text-transform: uppercase;
 	}
 
-	:global([data-mode="light"]) .project-type {
+	:global([data-mode='light']) .project-type {
 		background-color: var(--canvas-bg);
 		padding: var(--spacer-s);
 	}

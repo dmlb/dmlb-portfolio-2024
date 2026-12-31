@@ -1,12 +1,12 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	/**
-	 * accordion component 
+	 * accordion component
 	 * animate open close of details summary element
-	*/
+	 */
 	import { fade } from 'svelte/transition';
 
-	export let title: string;
-	export let isOpen: boolean = false;
+	let { children, title, isOpen = false }: { children: Snippet; title: string; isOpen?: boolean } = $props();
 </script>
 
 <details data-testid="scmp-accordion" bind:open={isOpen}>
@@ -14,7 +14,7 @@
 
 	{#if isOpen}
 		<div transition:fade class="details__content">
-			<slot />
+			{@render children()}
 		</div>
 	{/if}
 </details>

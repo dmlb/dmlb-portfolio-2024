@@ -1,112 +1,112 @@
-import type { IProject } from "./project";
+import type { IProject } from './project';
 
 export interface IPortolioData {
-    bio: IBio;
-    photography: IPhotography;
-    profSocials: IProfessionalSocial[];
-    skillIcons: string[];
-    codeSamples: IProject[];
-    techWork: ITechWork[];
-    otherWork: IOtherWork[];
-    filmCredits: IFilmCredit[];
-    education: IEducation[];
-    profDevelopment: IrofessionalDevelopment[];
-    endorsements: IEndorsement[];
+	bio: IBio;
+	photography: IPhotography;
+	profSocials: IProfessionalSocial[];
+	skillIcons: string[];
+	codeSamples: IProject[];
+	techWork: ITechWork[];
+	otherWork: IOtherWork[];
+	filmCredits: IFilmCredit[];
+	education: IEducation[];
+	profDevelopment: IrofessionalDevelopment[];
+	endorsements: IEndorsement[];
 }
 
 export interface IEndorsement {
-    quote: string;
-    person: string;
-    position: string;
-    company: string;
+	quote: string;
+	person: string;
+	position: string;
+	company: string;
 }
 
 export interface IrofessionalDevelopment {
-    year: string;
-    course: string;
-    techStack: string[];
+	year: string;
+	course: string;
+	techStack: string[];
 }
 
 export interface IEducation {
-    year: string;
-    program: string;
-    institution: string;
-    degree: string;
-    honours: boolean;
-    major: boolean | string;
+	year: string;
+	program: string;
+	institution: string;
+	degree: string;
+	honours: boolean;
+	major: boolean | string;
 }
 
 export interface IFilmCredit {
-    year: string;
-    role: string;
-    title: string;
-    duration: string;
-    format: boolean | string;
-    genre: string;
-    director: string;
-    tagline: boolean | string;
-    synopsis: boolean | string;
-    url: boolean | string;
-    trailer: boolean | string;
-    festival: boolean | string;
+	year: string;
+	role: string;
+	title: string;
+	duration: string;
+	format: boolean | string;
+	genre: string;
+	director: string;
+	tagline: boolean | string;
+	synopsis: boolean | string;
+	url: boolean | string;
+	trailer: boolean | string;
+	festival: boolean | string;
 }
 
 export interface IOtherWork {
-    position: string;
-    startYear: string;
-    endYear: string;
-    company: string;
-    url: string;
+	position: string;
+	startYear: string;
+	endYear: string;
+	company: string;
+	url: string;
 }
 
 export interface ITechWork {
-    position: string;
-    startYear: string;
-    endYear: string;
-    company: string;
-    url: string;
-    methodology: string;
-    location: string;
-    description?: string;
-    techStack: string[];
+	position: string;
+	startYear: string;
+	endYear: string;
+	company: string;
+	url: string;
+	methodology: string;
+	location: string;
+	description?: string;
+	techStack: string[];
 }
 
 export interface IProfessionalSocial {
-    website: string;
-    alt: string;
-    link: string;
+	website: string;
+	alt: string;
+	link: string;
 }
 
 export interface IPhotography {
-    title: string;
-    plug: string;
-    links: IPhotographyLinks;
+	title: string;
+	plug: string;
+	links: IPhotographyLinks;
 }
 
 interface IPhotographyLinks {
-    store: string;
-    instagram: string;
+	store: string;
+	instagram: string;
 }
 
 export interface IBio {
-    name: string;
-    nickname: string;
-    pronouns: string;
-    title: string;
-    location: string;
-    landAcknowledgement: ILandAcknowledgement;
-    hideResume: boolean;
-    resumePdfUrl: string;
-    startYear: number;
-    professionalStartYear: number;
-    charlimit: string;
-    oneliner: string;
-    emojiliner: string;
-    workbio: string;
-    values: string[];
+	name: string;
+	nickname: string;
+	pronouns: string;
+	title: string;
+	location: string;
+	landAcknowledgement: ILandAcknowledgement;
+	hideResume: boolean;
+	resumePdfUrl: string;
+	startYear: number;
+	professionalStartYear: number;
+	charlimit: string;
+	oneliner: string;
+	emojiliner: string;
+	workbio: string;
+	values: string[];
 }
 
 interface ILandAcknowledgement {
-    location: string;
-    people: string;
+	location: string;
+	people: string;
 }

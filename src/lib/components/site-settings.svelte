@@ -2,14 +2,14 @@
 	/**
 	 * component button and dialog for site settings
 	 */
-	import { browser } from '$app/environment';
-	import type { SiteFont, SiteMode } from '$lib/models';
+	import { browser } from '$app/env';
+	import type { SiteFont, SiteMode } from '#lib/models/index.ts';
 	import {
 		savedSiteSettingsStore,
 		siteFontStore,
 		siteModeStore,
 		updateSiteSettings
-	} from '$lib/stores/site-settings';
+	} from '#lib/stores/site-settings.ts';
 	import { onDestroy } from 'svelte';
 
 	/** for svelte bind */
@@ -17,13 +17,13 @@
 	/** for current non-derived mode */
 	let currentMode: SiteMode;
 	/** for current range value */
-	let rangeValue: number = 75;
+	let rangeValue: number = $state(75);
 
 	const handleRangeChange = (event: Event) => {
-		const el = event.target as HTMLInputElement;	
+		const el = event.target as HTMLInputElement;
 		rangeValue = +el.value;
-		document?.body?.style.setProperty('--user-reading-w', `${rangeValue}ch`)
-	}
+		document?.body?.style.setProperty('--user-reading-w', `${rangeValue}ch`);
+	};
 
 	const settingsUnsub = savedSiteSettingsStore.subscribe((model) => {
 		// get the non-derived/transformed site mode for current value
@@ -61,14 +61,18 @@
 	const modeOptions: SiteMode[] = ['system', 'light', 'dark'];
 	const fontOptions: SiteFont[] = ['system', 'dyslexic'];
 </script>
-<button data-testid="scmp-settings-trigger" class="button button--secondary" on:click={() => dialogEl.showModal()} type="button"
-	>Settings</button
+
+<button
+	data-testid="scmp-settings-trigger"
+	class="button button--secondary"
+	onclick={() => dialogEl.showModal()}
+	type="button">Settings</button
 >
 
 <dialog data-testid="scmp-settings-dialog" aria-labelledby="settingsTitle" bind:this={dialogEl}>
 	<h2 class="dialog__title" id="settingsTitle">Site Settings</h2>
 
-	<button class="button dialog__close" on:click={() => dialogEl.close()} type="button"
+	<button class="button dialog__close" onclick={() => dialogEl.close()} type="button"
 		>X <span class="sr-only">Close</span></button
 	>
 
@@ -78,8 +82,7 @@
 
 			{#each modeOptions as mode (mode)}
 				<div
-					class="form__radio-wrapper button-group__button"
-					class:selected={$savedSiteSettingsStore.mode === mode}
+					class={['form__radio-wrapper button-group__button', { selected: $savedSiteSettingsStore.mode === mode }]}
 				>
 					<input
 						class="form__radio"
@@ -87,7 +90,7 @@
 						name="mode"
 						id="mode-{mode}"
 						value={mode}
-						on:click={() => {
+						onclick={() => {
 							updateSiteSettings($siteFontStore, mode);
 						}}
 					/>
@@ -101,8 +104,7 @@
 
 			{#each fontOptions as font (font)}
 				<div
-					class="form__radio-wrapper button-group__button"
-					class:selected={$siteFontStore === font}
+					class={['form__radio-wrapper button-group__button', { selected: $siteFontStore === font }]}
 				>
 					<input
 						class="form__radio"
@@ -110,7 +112,7 @@
 						name="font"
 						id="font-{font}"
 						value={font}
-						on:click={() => {
+						onclick={() => {
 							updateSiteSettings(font, $savedSiteSettingsStore.mode);
 						}}
 					/>
@@ -122,7 +124,18 @@
 		<div class="form__range-wrapper">
 			<label class="form__label option-heading" for="readingWidth">Reading Width</label>
 
-			<input class="form__range" type="range" id="readingWidth" name="readingWidth" min="25" max="95" step="10" value={rangeValue} list="markers" on:change={(evt) => handleRangeChange(evt)} />
+			<input
+				class="form__range"
+				type="range"
+				id="readingWidth"
+				name="readingWidth"
+				min="25"
+				max="95"
+				step="10"
+				value={rangeValue}
+				list="markers"
+				onchange={(evt) => handleRangeChange(evt)}
+			/>
 
 			<datalist id="markers">
 				<option value="35"></option>
@@ -131,8 +144,8 @@
 				<option value="75"></option>
 			</datalist>
 			<span class="form__range-output">
-			<output for="readingWidth" id="readingWidth-value">{rangeValue}</output> Characters
-		</span>
+				<output for="readingWidth" id="readingWidth-value">{rangeValue}</output> Characters
+			</span>
 		</div>
 	</form>
 </dialog>

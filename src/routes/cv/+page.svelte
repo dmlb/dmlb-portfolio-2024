@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import Accordion from '$lib/components/accordion.svelte';
-	import TechStack from '$lib/components/tech-stack.svelte';
-	import type { IPortolioData } from '$lib/models';
+	import { page } from '$app/state';
+	import Accordion from '#lib/components/accordion.svelte';
+	import TechStack from '#lib/components/tech-stack.svelte';
+	import type { IPortolioData } from '#lib/models/index.ts';
 
-	const { profDevelopment, education, techWork, otherWork, filmCredits } = $page.data
+	const { profDevelopment, education, techWork, otherWork, filmCredits } = page.data
 		.portfolio as IPortolioData;
 </script>
 
@@ -52,7 +52,7 @@
 					<li>
 						<span itemprop="knowsAbout">{@html course}</span> ({year})
 						{#if techStack && techStack.length > 0}
-						<div class="tech-stack-inline"><TechStack iconSize={16} {techStack} /></div>
+							<div class="tech-stack-inline"><TechStack iconSize={16} {techStack} /></div>
 						{/if}
 					</li>
 				{/each}
