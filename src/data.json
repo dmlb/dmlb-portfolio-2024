@@ -910,14 +910,6 @@
 	],
 	"education": [
 		{
-			"year": "2013",
-			"program": "Web Design, Development and Maintenance",
-			"institution": "Humber College Institute of Technology and Advanced Learning",
-			"degree": "Certificate",
-			"honours": false,
-			"major": false
-		},
-		{
 			"year": "2012",
 			"program": "Film and Television Production",
 			"institution": "Humber College Institute of Technology and Advanced Learning",
@@ -927,6 +919,11 @@
 		}
 	],
 	"profDevelopment": [
+		{
+			"year": "2026",
+			"course": "AXE-CON",
+			"techStack": ["accessibility"]
+		},
 		{
 			"year": "2025",
 			"course": "AXE-CON",
@@ -991,6 +988,15 @@
 			"year": "2011",
 			"course": "Script Supervisor Workshop by Dug Rotstein",
 			"techStack": []
+		}
+	],
+	"certifications": [
+		{
+			"startDate": "Jan 2026",
+			"endDate": "Current",
+			"certification": "Certified Professional in Accessibility Core Competencies (CPACC)",
+			"organization": "International Association of Accessibility Professionals (IAAP)",
+			"url": "https://www.credly.com/badges/02207202-6307-4c67-9252-32d9b0255fab"
 		}
 	],
 	"endorsements": [

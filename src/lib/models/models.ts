@@ -10,8 +10,9 @@ export interface IPortolioData {
 	otherWork: IOtherWork[];
 	filmCredits: IFilmCredit[];
 	education: IEducation[];
-	profDevelopment: IrofessionalDevelopment[];
+	profDevelopment: IProfessionalDevelopment[];
 	endorsements: IEndorsement[];
+	certifications: ICertification[];
 }
 
 export interface IEndorsement {
@@ -21,7 +22,15 @@ export interface IEndorsement {
 	company: string;
 }
 
-export interface IrofessionalDevelopment {
+export interface ICertification {
+	startDate: string;
+	endDate: string;
+	certification: string;
+	organization: string;
+	url: string;
+}
+
+export interface IProfessionalDevelopment {
 	year: string;
 	course: string;
 	techStack: string[];

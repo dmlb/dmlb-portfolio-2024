@@ -4,7 +4,7 @@
 	import TechStack from '#lib/components/tech-stack.svelte';
 	import type { IPortolioData } from '#lib/models/index.ts';
 
-	const { profDevelopment, education, techWork, otherWork, filmCredits } = page.data
+	const { profDevelopment, education, techWork, otherWork, filmCredits, certifications } = page.data
 		.portfolio as IPortolioData;
 </script>
 
@@ -36,8 +36,26 @@
 							<p class="experience-list__extras">{location} • {methodology}</p>
 							{#if description}<p class="experience-list__description"></p>{/if}
 							{#if techStack && techStack.length > 0}
-								<div class="experience-list__stack"><TechStack {techStack} /></div>
+								<div class="experience-list__stack"><TechStack techStack={techStack} /></div>
 							{/if}
+						</div>
+					</li>
+				{/each}
+			</ul>
+		</Accordion>
+	{/if}
+
+	{#if certifications}
+		<Accordion isOpen={true} title="Certifications">
+			<ul class="experience-list">
+				{#each certifications as { certification, organization, startDate, endDate, url }}
+					<li>
+						<h3 class="experience-list__heading">{certification}</h3>
+						<div class="experience-list__details">
+							<p class="experience-list__position">{organization}</p>
+							<p class="experience-list__extras">{startDate} &ndash; {endDate}</p>
+
+							{#if url}<p class="experience-list__description"><a href={url}>View Certification</a></p>{/if}
 						</div>
 					</li>
 				{/each}
@@ -52,7 +70,7 @@
 					<li>
 						<span itemprop="knowsAbout">{@html course}</span> ({year})
 						{#if techStack && techStack.length > 0}
-							<div class="tech-stack-inline"><TechStack iconSize={16} {techStack} /></div>
+							<div class="tech-stack-inline"><TechStack iconSize={16} techStack={techStack} /></div>
 						{/if}
 					</li>
 				{/each}

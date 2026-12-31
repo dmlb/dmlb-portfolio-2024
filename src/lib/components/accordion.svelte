@@ -39,6 +39,6 @@
 	}
 
 	.details__content {
-		padding: var(--spacer-l) var(--spacer-m) var(--spacer);
+		padding: var(--spacer-m) var(--spacer-m) var(--spacer-m);
 	}
 </style>
