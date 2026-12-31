@@ -5,7 +5,7 @@
 	import SocialSvg from '$lib/components/social-svg.svelte';
 	import type { IPortolioData } from '$lib/models';
 
-	const { photography, bio, discord } = $page.data.portfolio as IPortolioData;
+	const { photography, bio } = $page.data.portfolio as IPortolioData;
 </script>
 
 <div class="card-wrapper">
@@ -17,30 +17,6 @@
 		</div>
 		<div class="card__actions card__actions--center">
 			<DevLinks />
-		</div>
-	</article>
-
-	<article style="--animation-order:2" aria-labelledby="dNetwork" class="card">
-		<h3 id="dNetwork" class="card__header">{discord.name}</h3>
-		<div class="card__content">
-			<picture>
-				<source srcset="/images/a11y-tech-network-discord.avif" type="image/avif" />
-				<source srcset="/images/a11y-tech-network-discord.webp" type="image/webp" />
-
-				<img
-					class="float-img"
-					height="200"
-					width="200"
-					src="/images/a11y-tech-network-discord.png"
-					alt={discord.alt}
-				/>
-			</picture>
-			{@html discord.plug}
-		</div>
-		<div class="card__actions">
-			<a class="button" href={discord.link}
-				><SocialSvg iconSize={16} socialName="discord" /> Join {discord.name}</a
-			>
 		</div>
 	</article>
 

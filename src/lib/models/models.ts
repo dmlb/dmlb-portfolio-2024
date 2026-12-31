@@ -2,7 +2,6 @@ import type { IProject } from "./project";
 
 export interface IPortolioData {
     bio: IBio;
-    discord: IDiscord;
     photography: IPhotography;
     profSocials: IProfessionalSocial[];
     skillIcons: string[];
@@ -88,13 +87,6 @@ interface IPhotographyLinks {
     store: string;
     book: string;
     instagram: string;
-}
-
-interface IDiscord {
-    name: string;
-    plug: string;
-    alt: string;
-    link: string;
 }
 
 export interface IBio {

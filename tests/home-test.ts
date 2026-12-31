@@ -70,17 +70,6 @@ test('has github link', async ({ page }) => {
     await expect(page.url()).toContain('https://github.com/dmlb');
 });
 
-test('has discord link', async ({ page }) => {
-    await page.goto(pageURL);
-    const targetLink = page.getByRole('link', { name: 'Join a11y Tech Network' });
-
-    await expect(targetLink).toBeVisible();
-    await targetLink.click()
-
-    // navigated to discord invite
-    await expect(page.url()).toContain('https://discord.com/invite/knEJUTHshs');
-});
-
 test('has bird book link', async ({ page }) => {
     await page.goto(pageURL);
     const targetLink = page.getByRole('link', { name: 'Bird Photos Book' });
